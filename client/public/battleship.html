@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Морской бой</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #003366;
+        }
+        .board {
+            display: inline-grid;
+            grid-template-columns: repeat(10, 40px);
+            grid-template-rows: repeat(10, 40px);
+            gap: 1px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #003366;
+            border-radius: 10px;
+        }
+        .cell {
+            width: 40px;
+            height: 40px;
+            background-color: #87CEEB;
+            border: 1px solid #003366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+        .cell.hit {
+            background-color: #FF6347;
+            content: '✖';
+        }
+        .cell.miss {
+            background-color: #ADD8E6;
+            content: '○';
+        }
+        .ships {
+            margin: 20px 0;
+            font-size: 18px;
+            color: #003366;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #004d99;
+        }
+    </style>
+</head>
+<body>
+    <h1>Морской бой</h1>
+    <p>Расставьте свои корабли и начинайте игру!</p>
+
+    <div class="ships">
+        <p>Корабли: 1×4, 2×3, 3×2, 4×1</p>
+    </div>
+
+    <div class="board" id="playerBoard"></div>
+
+    <div>
+        <button id="startGame">Начать игру</button>
+        <button id="resetGame">Сбросить</button>
+    </div>
+
+    <script>
+        const boardSize = 10;
+        let playerBoard = Array(boardSize).fill().map(() => Array(boardSize).fill(0));
+        let ships = [
+            { size: 4, count: 1 },
+            { size: 3, count: 2 },
+            { size: 2, count: 3 },
+            { size: 1, count: 4 }
+        ];
+        let placedShips = 0;
+        let gameStarted = false;
+
+        const playerBoardElement = document.getElementById('playerBoard');
+
+        // Создание игрового поля
+        function createBoard(boardElement, board) {
+            boardElement.innerHTML = '';
+            for (let row = 0; row < boardSize; row++) {
+                for (let col = 0; col < boardSize; col++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.row = row;
+                    cell.dataset.col = col;
+                    cell.addEventListener('click', () => handleCellClick(row, col));
+                    boardElement.appendChild(cell);
+                }
+            }
+        }
+
+        // Обработка клика по ячейке
+        function handleCellClick(row, col) {
+            if (gameStarted || playerBoard[row][col] === 1) return;
+
+            // Попытка разместить корабль
+            if (placedShips < 10) {
+                if (placeShip(row, col)) {
+                    updateBoard();
+                    placedShips++;
+                    if (placedShips === 10) {
+                        alert('Все корабли размещены! Нажмите "Начать игру", чтобы играть.');
+                    }
+                }
+            }
+        }
+
+        // Размещение корабля
+        function placeShip(startRow, startCol) {
+            // Временно только одноклеточные корабли
+            if (startRow < 0 || startRow >= boardSize || startCol < 0 || startCol >= boardSize) return false;
+            if (playerBoard[startRow][startCol] === 1) return false;
+
+            playerBoard[startRow][startCol] = 1;
+            return true;
+        }
+
+        // Обновление отображения поля
+        function updateBoard() {
+            const cells = playerBoardElement.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                const row = parseInt(cell.dataset.row);
+                const col = parseInt(cell.dataset.col);
+                if (playerBoard[row][col] === 1) {
+                    cell.style.backgroundColor = '#004d99';
+                }
+            });
+        }
+
+        // Начать игру
+        document.getElementById('startGame').addEventListener('click', () => {
+            if (placedShips < 10) {
+                alert('Разместите все корабли!');
+                return;
+            }
+            gameStarted = true;
+            alert('Игра началась! Кликайте по полю, чтобы атаковать.');
+        });
+
+        // Сброс игры
+        document.getElementById('resetGame').addEventListener('click', () => {
+            playerBoard = Array(boardSize).fill().map(() => Array(boardSize).fill(0));
+            placedShips = 0;
+            gameStarted = false;
+            createBoard(playerBoardElement, playerBoard);
+        });
+
+        // Инициализация
+        createBoard(playerBoardElement, playerBoard);
+    </script>
+</body>
+</html>
