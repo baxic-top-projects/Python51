@@ -1,0 +1,47 @@
+.me-page {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+}
+
+.me-page h1 {
+  color: #003366;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.me-page p {
+  color: #666;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.me-page .content {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.me-page-card {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.me-page-card:hover {
+  transform: translateY(-2px);
+}
+
+.me-page-card h3 {
+  color: #003366;
+  margin-top: 0;
+}
+
+.me-page-card p {
+  margin-bottom: 0;
+  color: #555;
+}
