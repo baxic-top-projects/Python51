@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import Layout from '../components/Layout';
 import HomePage from '../pages/HomePage';
 import MePage from '../pages/MePage';
+import NataliaPage from '../pages/NataliaPage';
 
 export default function AppRoutes() {
   return (
@@ -9,6 +10,7 @@ export default function AppRoutes() {
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="/me" element={<MePage />} />
+        <Route path="/natalia" element={<NataliaPage />} />
       </Route>
     </Routes>
   );
