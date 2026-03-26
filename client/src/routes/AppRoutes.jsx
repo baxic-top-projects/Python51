@@ -3,6 +3,7 @@ import Layout from '../components/Layout';
 import HomePage from '../pages/HomePage';
 import MePage from '../pages/MePage';
 import NataliaPage from '../pages/NataliaPage';
+import OlegPage from '../pages/OlegPage';
 
 export default function AppRoutes() {
   return (
@@ -11,6 +12,7 @@ export default function AppRoutes() {
         <Route index element={<HomePage />} />
         <Route path="/me" element={<MePage />} />
         <Route path="/natalia" element={<NataliaPage />} />
+      <Route path="/oleg" element={<OlegPage />} />
       </Route>
     </Routes>
   );
