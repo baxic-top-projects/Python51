@@ -1,0 +1,190 @@
+.battleship-page {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Arial', sans-serif;
+}
+
+.battleship-page h1 {
+  color: #003366;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.5em;
+}
+
+.game-info {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.message {
+  font-size: 1.2em;
+  color: #003366;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.ships-info {
+  display: inline-block;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid #003366;
+}
+
+.ships-info h3 {
+  margin: 0 0 10px 0;
+  color: #003366;
+  font-size: 1.3em;
+}
+
+.ships-list {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ship-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ship-visual {
+  display: flex;
+}
+
+.ship-part {
+  width: 20px;
+  height: 20px;
+  background-color: #004d99;
+  border: 1px solid #003366;
+  margin: 0 2px;
+}
+
+.ship-item span {
+  font-size: 1.1em;
+  color: #003366;
+  font-weight: bold;
+}
+
+.game-boards {
+  display: flex;
+  justify-content: space-around;
+  gap: 40px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.player-section, .opponent-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+.player-section h2, .opponent-section h2 {
+  color: #003366;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.8em;
+}
+
+.board {
+  display: inline-grid;
+  grid-template-columns: repeat(10, 40px);
+  grid-template-rows: repeat(10, 40px);
+  gap: 1px;
+  padding: 10px;
+  background-color: #003366;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  background-color: #87CEEB;
+  border: 1px solid #003366;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.cell.ship {
+  background-color: #004d99;
+}
+
+.cell.hit {
+  background-color: #FF6347;
+}
+
+.cell.miss {
+  background-color: #ADD8E6;
+}
+
+.game-controls {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.reset-button {
+  padding: 12px 24px;
+  font-size: 1.1em;
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.reset-button:hover {
+  background-color: #004d99;
+}
+
+@media (max-width: 768px) {
+  .game-boards {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .battleship-page h1 {
+    font-size: 2em;
+  }
+  
+  .player-section, .opponent-section {
+    text-align: center;
+  }
+}
+
+/* Адаптация для маленьких экранов */
+@media (max-width: 480px) {
+  .battleship-page {
+    padding: 10px;
+  }
+  
+  .board {
+    grid-template-columns: repeat(10, 30px);
+    grid-template-rows: repeat(10, 30px);
+  }
+  
+  .cell {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+  
+  .ships-visual {
+    transform: scale(0.8);
+  }
+}

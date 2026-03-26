@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from '../components/Layout';
 import HomePage from '../pages/HomePage';
+import BattleshipPage from '../pages/BattleshipPage';
 import MePage from '../pages/MePage';
 import NataliaPage from '../pages/NataliaPage';
 import OlegPage from '../pages/OlegPage';
@@ -15,6 +16,7 @@ export default function AppRoutes() {
         <Route path="/natalia" element={<NataliaPage />} />
       <Route path="/oleg" element={<OlegPage />} />
       <Route path="/semen" element={<SemenPage />} />
+      <Route path="/battleship" element={<BattleshipPage />} />
       </Route>
     </Routes>
   );
