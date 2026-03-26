@@ -1,8 +1,19 @@
 import { render, screen } from '@testing-library/react';
-import App from './App';
+import { MemoryRouter } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext.jsx';
+import App from './App.jsx';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+function renderApp() {
+  return render(
+    <MemoryRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </MemoryRouter>
+  );
+}
+
+test('renders home heading', () => {
+  renderApp();
+  expect(screen.getByRole('heading', { name: /главная/i })).toBeInTheDocument();
 });
