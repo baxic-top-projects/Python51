@@ -1,0 +1,92 @@
+doctype html
+html(lang="ru")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Портфолио — Алексей Гришин
+        link(rel="stylesheet" href="style.css")
+
+    body
+        header.header
+            .container
+                img.profile-photo(src="images/profile.jpg" alt="Фотография профиля")
+                h1 Алексей Гришин
+                p Веб‑разработчик с 5‑летним опытом
+
+        section#about.section
+            .container
+                h2 О себе
+                ul.skills-list
+                    li Веб‑разработка
+                    li UI/UX дизайн
+                    li Мобильная разработка
+                    li Консалтинг
+
+        section#portfolio.section
+            .container
+                h2 Портфолио
+                .projects-grid
+                    .project-card
+                        img(src="images/project1.jpg" alt="Проект 1")
+                        .project-info
+                            h3 Сайт для кофейни
+                            p Современный адаптивный сайт с интеграцией онлайн‑оплаты
+                            a.project-link(href="#") Посмотреть проект
+                    .project-card
+                        img(src="images/project2.jpg" alt="Проект 2")
+                        .project-info
+                            h3 Мобильное приложение
+                            p Приложение для фитнеса с трекером активности
+                            a.project-link(href="#") Посмотреть проект
+                    .project-card
+                        img(src="images/project3.jpg" alt="Проект 3")
+                        .project-info
+                            h3 Корпоративный портал
+                            p Интранет‑решение для крупной компании
+                            a.project-link(href="#") Посмотреть проект
+
+        section#reviews.section
+            .container
+                h2 Отзывы клиентов
+                .reviews-grid
+                    .review-card
+                        img.avatar(src="images/avatar1.jpg" alt="Клиент 1")
+                        .review-content
+                            h4 Никита Подольский
+                            p Отличная работа! Всё сделали в срок и с высоким качеством.
+                    .review-card
+                        img.avatar(src="images/avatar2.jpg" alt="Клиент 2")
+                        .review-content
+                            h4 Семен Истюков
+                            p Профессиональный подход и внимательное отношение к деталям.
+                    .review-card
+                        img.avatar(src="images/avatar3.jpg" alt="Клиент 3")
+                        .review-content
+                            h4 Наталья Еськина
+                            p Очень довольны результатом сотрудничества. Рекомендуем!
+
+        section#contacts.section
+            .container
+                h2 Контакты
+                .contacts-info
+                    p Адрес: г. Москва, ул. Ленина, 15
+                    p Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+                    p Email: <a href="mailto:lekseit13@yandex.ru">lekseit13@yandex.ru</a>
+                .social-links
+                    a(href="#" aria-label="GitHub")
+                        img(src="icons/github.svg" alt="GitHub")
+                    a(href="#" aria-label="LinkedIn")
+                        img(src="icons/linkedin.svg" alt="LinkedIn")
+                    a(href="#" aria-label="Twitter")
+                        img(src="icons/twitter.svg" alt="Twitter")
+                .contact-form
+                    h3 Форма обратной связи
+                    form
+                        input(type="text" placeholder="Ваше имя *" required)
+                        input(type="email" placeholder="Ваш email *" required)
+                        textarea(placeholder="Ваше сообщение *" required)
+                        button(type="submit") Отправить
+
+        footer.footer
+            .container
+                p © 2026 Алексей Гришин. Все права защищены.
