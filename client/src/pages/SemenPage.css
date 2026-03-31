@@ -1,0 +1,73 @@
+.semen-page {
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.semen-header {
+  text-align: center;
+  padding: 40px 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.semen-header h1 {
+  margin: 0;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.semen-content {
+  padding: 20px;
+}
+
+.semen-about, .semen-skills, .semen-contact {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.semen-about h2, .semen-skills h2, .semen-contact h2 {
+  color: #667eea;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 10px;
+  margin-top: 0;
+}
+
+.semen-skills ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.semen-skills li {
+  background: white;
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.semen-contact a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.semen-contact a:hover {
+  text-decoration: underline;
+}
+
+.semen-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9em;
+  border-top: 1px solid #eee;
+}
