@@ -1,0 +1,514 @@
+.battleship-multiplayer-page {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+
+.battleship-multiplayer-page h1 {
+  color: #003366;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Menu Styles */
+.menu {
+  text-align: center;
+}
+
+.game-info {
+  margin-bottom: 30px;
+}
+
+.game-info p {
+  font-size: 1.2em;
+  color: #003366;
+  margin-bottom: 20px;
+}
+
+.game-setup {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid #003366;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #003366;
+  font-size: 1.1em;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #003366;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #004d99;
+  box-shadow: 0 0 5px rgba(0, 77, 153, 0.3);
+}
+
+.primary-button, .secondary-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.primary-button {
+  background-color: #003366;
+  color: white;
+}
+
+.primary-button:hover {
+  background-color: #004d99;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.secondary-button {
+  background-color: #f8f9fa;
+  color: #003366;
+  border: 2px solid #003366;
+}
+
+.secondary-button:hover {
+  background-color: #e9ecef;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.separator {
+  text-align: center;
+  margin: 20px 0;
+  color: #666;
+  font-weight: bold;
+}
+
+/* Connection Screen */
+.connection-screen {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.loading {
+  padding: 40px;
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  display: inline-block;
+  border: 2px solid #003366;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #e9ecef;
+  border-top: 5px solid #003366;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Placement Phase */
+.placement-phase {
+  text-align: center;
+}
+
+.ships-info {
+  margin-bottom: 30px;
+  display: inline-block;
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #003366;
+}
+
+.ships-info h3 {
+  margin: 0 0 15px 0;
+  color: #003366;
+  font-size: 1.4em;
+}
+
+.ships-list {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ship-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ship-visual {
+  display: flex;
+}
+
+.ship-part {
+  width: 22px;
+  height: 22px;
+  background-color: #004d99;
+  border: 2px solid #003366;
+  margin: 0 3px;
+  border-radius: 3px;
+}
+
+.ship-item span {
+  font-size: 1.2em;
+  color: #003366;
+  font-weight: bold;
+}
+
+/* Game Boards */
+.game-boards {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.player-section, .opponent-section {
+  flex: 1;
+  min-width: 320px;
+}
+
+.player-section h2, .opponent-section h2 {
+  color: #003366;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+.board {
+  display: inline-grid;
+  grid-template-columns: repeat(10, 40px);
+  grid-template-rows: repeat(10, 40px);
+  gap: 1px;
+  padding: 12px;
+  background-color: #003366;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  margin: 0 auto;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  background-color: #87CEEB;
+  border: 1px solid #003366;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: white;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.cell:hover {
+  transform: scale(1.08);
+  z-index: 1;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.cell.ship {
+  background-color: #004d99;
+}
+
+.cell.hit {
+  background-color: #FF6347;
+}
+
+.cell.miss {
+  background-color: #ADD8E6;
+}
+
+/* Playing Phase */
+.playing-phase {
+  text-align: center;
+}
+
+.game-status {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  border: 2px solid #003366;
+}
+
+.status-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.player-name {
+  color: #003366;
+}
+
+.player-name.opponent {
+  color: #d32f2f;
+}
+
+.turn-indicator {
+  padding: 8px 16px;
+  background-color: #e9ecef;
+  border-radius: 20px;
+  color: #666;
+  font-weight: normal;
+}
+
+.turn-indicator.active {
+  background-color: #4caf50;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Chat Section */
+.chat-section {
+  max-width: 600px;
+  margin: 30px auto;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  border: 2px solid #003366;
+  overflow: hidden;
+}
+
+.chat-box {
+  height: 200px;
+  overflow-y: auto;
+  padding: 15px;
+  background-color: white;
+}
+
+.chat-message {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background-color: #e9ecef;
+  border-radius: 8px;
+  display: inline-block;
+  max-width: 80%;
+}
+
+.sender {
+  font-weight: bold;
+  color: #003366;
+  margin-right: 8px;
+}
+
+.message-text {
+  color: #333;
+}
+
+.chat-input {
+  display: flex;
+  padding: 10px;
+  background-color: #e9ecef;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #003366;
+  border-radius: 8px 0 0 8px;
+  font-size: 16px;
+  border-right: none;
+}
+
+.chat-input input:focus {
+  outline: none;
+  border-color: #004d99;
+}
+
+.send-button {
+  padding: 0 20px;
+  background-color: #003366;
+  color: white;
+  border: 2px solid #003366;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.send-button:hover {
+  background-color: #004d99;
+}
+
+/* Game Over */
+.game-over {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.result {
+  padding: 40px;
+  background-color: #f8f9fa;
+  border-radius: 15px;
+  display: inline-block;
+  border: 2px solid #003366;
+}
+
+.result h2 {
+  color: #003366;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+/* Game Controls */
+.game-controls {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.reset-button {
+  padding: 14px 28px;
+  font-size: 1.1em;
+  background-color: #003366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-button:hover {
+  background-color: #004d99;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.reset-button.small {
+  padding: 10px 20px;
+  font-size: 1em;
+}
+
+/* Game Code Display */
+.game-code {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #003366;
+  font-size: 1.1em;
+  color: #003366;
+  font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .battleship-multiplayer-page {
+    padding: 15px;
+  }
+  
+  .battleship-multiplayer-page h1 {
+    font-size: 2.2em;
+  }
+  
+  .game-setup {
+    padding: 20px;
+  }
+  
+  .game-boards {
+    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .status-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .chat-section {
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .battleship-multiplayer-page h1 {
+    font-size: 1.8em;
+  }
+  
+  .game-setup {
+    padding: 15px;
+  }
+  
+  .input-group input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .primary-button, .secondary-button {
+    padding: 12px;
+    font-size: 1em;
+  }
+  
+  .board {
+    grid-template-columns: repeat(10, 32px);
+    grid-template-rows: repeat(10, 32px);
+    gap: 0px;
+  }
+  
+  .cell {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  
+  .ship-part {
+    width: 18px;
+    height: 18px;
+    margin: 0 2px;
+  }
+  
+  .chat-message {
+    max-width: 90%;
+  }
+}
