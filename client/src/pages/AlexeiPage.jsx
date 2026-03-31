@@ -78,7 +78,7 @@ function AlexeiPage() {
                 <div className="project-info">
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
-                  <a href={project.link} className="project-link">Посмотреть проект</a>
+                  <a href="/snake" className="project-link">Играть</a>
                 </div>
               </div>
             ))}
