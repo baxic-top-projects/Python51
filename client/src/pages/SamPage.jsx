@@ -30,6 +30,40 @@ function SamPage() {
           <h2>Контакты</h2>
           <p>Свяжитесь со мной: <a href="mailto:SamEast@example.com">SamEast@example.com</a></p>
         </section>
+        
+        <section className="sam-movies">
+          <h2>Мои любимые фильмы</h2>
+          <div className="movies-grid">
+            <div className="movie-card">
+              <img src="http://images-s.kinorium.com/movie/poster/573253/w1500_55126582.jpg" alt="Джанго Освобождённый" />
+              <div className="movie-info">
+                <h3>Джанго Освобождённый</h3>
+                <p>(2012)</p>
+              </div>
+            </div>
+            <div className="movie-card">
+              <img src="https://i.pinimg.com/736x/4e/e2/fe/4ee2fe59c8e3b94073257e37eec9b6d7.jpg" alt="Армагеддец" />
+              <div className="movie-info">
+                <h3>Армагеддец</h3>
+                <p>(2013)</p>
+              </div>
+            </div>
+            <div className="movie-card">
+              <img src="https://avatars.mds.yandex.net/get-kinopoisk-image/1773646/6c2897b0-cd2e-4b1a-8e6b-b71542b268b3/1920x" alt="Бегущий по лезвию 2049" />
+              <div className="movie-info">
+                <h3>Бегущий по лезвию 2049</h3>
+                <p>(2017)</p>
+              </div>
+            </div>
+            <div className="movie-card">
+              <img src="http://images-s.kinorium.com/movie/poster/1640827/w1500_53530493.jpg" alt="Неогранённые бриллианты" />
+              <div className="movie-info">
+                <h3>Неогранённые бриллианты</h3>
+                <p>(2019)</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       
       <footer className="sam-footer">
