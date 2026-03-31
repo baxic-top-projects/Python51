@@ -4,6 +4,7 @@ import HomePage from '../pages/HomePage';
 import BattleshipPage from '../pages/BattleshipPage';
 import BattleshipMultiplayerPage from '../pages/BattleshipMultiplayerPage';
 import MePage from '../pages/MePage';
+import AlexeiPage from '../pages/AlexeiPage';
 import NataliaPage from '../pages/NataliaPage';
 import OlegPage from '../pages/OlegPage';
 import SemenPage from '../pages/SemenPage';
@@ -13,7 +14,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="/me" element={<MePage />} />
+        <Route path="/alexei" element={<AlexeiPage />} />
         <Route path="/natalia" element={<NataliaPage />} />
       <Route path="/oleg" element={<OlegPage />} />
       <Route path="/semen" element={<SemenPage />} />
