@@ -5,6 +5,7 @@ function SamPage() {
   return (
     <div className="sam-page">
       <header className="sam-header">
+        <img src="https://imgix.bustle.com/uploads/image/2025/6/30/d3e923e6/project-hail-mary.jpg?w=400&h=300&fit=crop&crop=focalpoint&dpr=2&fp-x=0.5518&fp-y=0.39470" alt="Фото Семёна" className="sam-photo" />
         <h1>Страница Семёна</h1>
         <p>Добро пожаловать на персональную страницу Семёна!</p>
       </header>
