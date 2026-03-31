@@ -5,6 +5,7 @@ import BattleshipPage from '../pages/BattleshipPage';
 import BattleshipMultiplayerPage from '../pages/BattleshipMultiplayerPage';
 import MePage from '../pages/MePage';
 import AlexeiPage from '../pages/AlexeiPage';
+import SnakeGamePage from '../pages/SnakeGamePage';
 import NataliaPage from '../pages/NataliaPage';
 import OlegPage from '../pages/OlegPage';
 import SamPage from '../pages/SamPage';
@@ -20,6 +21,7 @@ export default function AppRoutes() {
       <Route path="/sam" element={<SamPage />} />
       <Route path="/battleship" element={<BattleshipPage />} />
       <Route path="/battleship-multi" element={<BattleshipMultiplayerPage />} />
+      <Route path="/snake" element={<SnakeGamePage />} />
       </Route>
     </Routes>
   );
