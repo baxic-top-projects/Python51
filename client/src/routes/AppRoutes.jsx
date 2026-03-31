@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import Layout from '../components/Layout';
 import HomePage from '../pages/HomePage';
 import BattleshipPage from '../pages/BattleshipPage';
+import BattleshipMultiplayerPage from '../pages/BattleshipMultiplayerPage';
 import MePage from '../pages/MePage';
 import NataliaPage from '../pages/NataliaPage';
 import OlegPage from '../pages/OlegPage';
@@ -17,6 +18,7 @@ export default function AppRoutes() {
       <Route path="/oleg" element={<OlegPage />} />
       <Route path="/semen" element={<SemenPage />} />
       <Route path="/battleship" element={<BattleshipPage />} />
+      <Route path="/battleship-multi" element={<BattleshipMultiplayerPage />} />
       </Route>
     </Routes>
   );
