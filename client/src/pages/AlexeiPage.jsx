@@ -129,6 +129,10 @@ function AlexeiPage() {
           </div>
         </section>
       </div>
+      
+      <footer className="alexei-footer">
+        <p>© 2026 Страница Алексея. Все права защищены.</p>
+      </footer>
     </div>
   );
 }

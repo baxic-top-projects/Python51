@@ -241,6 +241,21 @@
   background-color: #004d99;
 }
 
+/* Footer Styles */
+.alexei-footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #003366;
+  color: white;
+  border-radius: 12px;
+}
+
+.alexei-footer p {
+  margin: 0;
+  font-size: 1.1em;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .content {
