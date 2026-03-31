@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Image Loading</title>
+</head>
+<body>
+    <h1>Testing Wolf Image</h1>
+    <p>If you can see the image below, the URL is accessible:</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Gray_Wolf.jpg/300px-Gray_Wolf.jpg" alt="Wolf" onerror="console.log('Image failed to load')" onload="console.log('Image loaded successfully')" />
+    <script>
+        console.log('Page loaded');
+        fetch('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Gray_Wolf.jpg/300px-Gray_Wolf.jpg')
+            .then(response => {
+                console.log('Fetch response:', response.status, response.ok);
+                if (response.ok) {
+                    return response.blob();
+                }
+            })
+            .then(blob => {
+                if (blob) {
+                    console.log('Image fetched successfully, size:', blob.size);
+                    document.querySelector('img').src = URL.createObjectURL(blob);
+                }
+            })
+            .catch(error => {
+                console.log('Fetch error:', error);
+            });
+    </script>
+</body>
+</html>

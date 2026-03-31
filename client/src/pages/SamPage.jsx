@@ -64,6 +64,40 @@ function SamPage() {
             </div>
           </div>
         </section>
+        
+        <section className="sam-games">
+          <h2>Мои любимые видеоигры</h2>
+          <div className="games-grid">
+            <div className="game-card">
+              <img src="https://i.ebayimg.com/images/g/PGwAAOSwy45kc6pw/s-l1200.jpg" alt="Uncharted 4: A Thief's End" />
+              <div className="game-info">
+                <h3>Uncharted 4: A Thief's End</h3>
+                <p>(2016)</p>
+              </div>
+            </div>
+            <div className="game-card">
+              <img src="https://m.media-amazon.com/images/M/MV5BZmFhN2M4ZTgtYTljMi00ZDczLTgwZGQtOWI0NjE0ZmY0NzhlXkEyXkFqcGc@._V1_.jpg" alt="Left 4 Dead 2" />
+              <div className="game-info">
+                <h3>Left 4 Dead 2</h3>
+                <p>(2009)</p>
+              </div>
+            </div>
+            <div className="game-card">
+              <img src="https://upload.wikimedia.org/wikipedia/ru/2/21/Disco_Elysium_Poster.png" alt="Disco Elysium" />
+              <div className="game-info">
+                <h3>Disco Elysium</h3>
+                <p>(2019)</p>
+              </div>
+            </div>
+            <div className="game-card">
+              <img src="https://upload.wikimedia.org/wikipedia/ru/8/85/BloodMoney.jpg" alt="Hitman: Blood Money" />
+              <div className="game-info">
+                <h3>Hitman: Blood Money</h3>
+                <p>(2006)</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       
       <footer className="sam-footer">
