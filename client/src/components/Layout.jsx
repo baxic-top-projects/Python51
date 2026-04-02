@@ -10,9 +10,7 @@ export default function Layout() {
   return (
     <div className="layout">
       <header className="layout-header">
-        <Link to="/" className="layout-brand">
-          Python51
-        </Link>
+
         <Navbar />
       </header>
       <main className="layout-main page">
