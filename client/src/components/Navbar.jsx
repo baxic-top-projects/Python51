@@ -46,6 +46,11 @@ export default function Navbar() {
             Семён
           </Link>
         </li>
+        <li className="navbar-item">
+          <Link to="/jokes" className="navbar-link">
+            Анекдоты
+          </Link>
+        </li>
         <li className="navbar-item navbar-auth">
           <Link to="/auth" className="navbar-link navbar-link-auth">
             Авторизация
@@ -57,7 +62,9 @@ export default function Navbar() {
           </Link>
         </li>
       </ul>
-      <SearchBar />
+      <div className="navbar-search">
+        <SearchBar />
+      </div>
     </nav>
   );
 }
