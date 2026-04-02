@@ -1,7 +1,15 @@
 import React from 'react';
 import './ProfilePage.css';
+import { useTheme } from '../context/ThemeContext';
 
 export default function ProfilePage() {
+  const { darkMode, toggleTheme } = useTheme();
+
+  const handleThemeChange = (event) => {
+    event.preventDefault();
+    toggleTheme();
+  };
+
   // Данные профиля пользователя
   const profileData = {
     name: 'Иван Петров',
@@ -12,7 +20,7 @@ export default function ProfilePage() {
     lastLogin: 'Сегодня, 14:30',
     settings: {
       notifications: true,
-      darkMode: false,
+      darkMode: true,
       twoFactor: false
     }
   };
@@ -71,8 +79,8 @@ export default function ProfilePage() {
               <label className="switch">
                 <input 
                   type="checkbox" 
-                  defaultChecked={profileData.settings.darkMode} 
-                  disabled 
+                  checked={darkMode} 
+                  onChange={handleThemeChange}
                 />
                 <span className="slider"></span>
               </label>

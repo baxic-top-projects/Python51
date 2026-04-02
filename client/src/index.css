@@ -1,55 +1,106 @@
-* {
-  box-sizing: border-box;
-}
-
+/* Стили по умолчанию (светлая тема) */
 :root {
-  --bg: #1a1b26;
-  --surface: #24283b;
-  --border: #3b4261;
-  --text: #c0caf5;
-  --text-muted: #565f89;
-  --accent: #7aa2f7;
-  --radius: 8px;
+  --background-color: #f5f7fa;
+  --text-color: #333;
+  --header-background: #ffffff;
+  --header-text: #333;
+  --card-background: #ffffff;
+  --card-border: #e0e0e0;
+  --navbar-background: #003366;
+  --navbar-text: #ffffff;
+  --link-hover: #004d99;
 }
 
+/* Темная тема */
+[data-theme="dark"] {
+  --background-color: #1a1a1a;
+  --text-color: #e0e0e0;
+  --header-background: #2d2d2d;
+  --header-text: #ffffff;
+  --card-background: #2d2d2d;
+  --card-border: #404040;
+  --navbar-background: #1a1a1a;
+  --navbar-text: #ffffff;
+  --link-hover: #4080ff;
+}
+
+/* Применение переменных */
 body {
   margin: 0;
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
+  padding: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-button {
-  cursor: pointer;
-  font: inherit;
-}
-
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-.page {
-  flex: 1;
-  padding: 1rem;
-  max-width: 1400px;
-  margin: 0 auto;
-  width: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* Стили для компонентов */
+.profile-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--background-color) 0%, var(--background-color) 100%);
+}
+
+.profile-header {
+  background: var(--header-background);
+  color: var(--header-text);
+}
+
+.profile-info-section,
+.profile-settings-section,
+.profile-security-section,
+.profile-stats-section {
+  background: var(--card-background);
+  border: 1px solid var(--card-border);
+}
+
+.profile-footer {
+  background: var(--header-background);
+  color: var(--header-text);
+}
+
+.logout-btn {
+  background: #e74c3c;
+}
+
+.profile-avatar {
+  border-color: var(--header-background);
+}
+
+.edit-info-btn {
+  background: var(--navbar-background);
+}
+
+.setting-item span {
+  color: var(--text-color);
+}
+
+.security-item {
+  background: var(--card-background);
+  border: 1px solid var(--card-border);
+}
+
+.stat-item {
+  background: var(--card-background);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
 }

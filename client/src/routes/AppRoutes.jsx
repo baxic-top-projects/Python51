@@ -12,6 +12,7 @@ import NataliaPage from '../pages/NataliaPage';
 import OlegPage from '../pages/OlegPage';
 import SamPage from '../pages/SamPage';
 import JokesPage from '../pages/JokesPage/JokesPage';
+import ProfilePage from '../pages/ProfilePage';
 
 export default function AppRoutes() {
   return (
@@ -29,6 +30,7 @@ export default function AppRoutes() {
       <Route path="/auth" element={<AuthPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/jokes" element={<JokesPage />} />
+      <Route path="/profile" element={<ProfilePage />} />
       </Route>
     </Routes>
   );

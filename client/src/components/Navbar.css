@@ -1,8 +1,10 @@
 .navbar {
-  background-color: #003366;
+  background-color: var(--navbar-background);
+  color: var(--navbar-text);
   padding: 0;
   margin: 0;
   width: 100%;
+  transition: background-color 0.3s ease;
 }
 
 .navbar-list {
@@ -20,7 +22,7 @@
 
 .navbar-link {
   display: block;
-  color: white;
+  color: var(--navbar-text);
   text-decoration: none;
   padding: 15px 20px;
   font-weight: bold;
@@ -30,7 +32,7 @@
 
 .navbar-link:hover,
 .navbar-link:focus {
-  background-color: #004d99;
+  background-color: var(--link-hover);
   outline: none;
 }
 
