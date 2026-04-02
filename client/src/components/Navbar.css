@@ -5,6 +5,16 @@
   margin: 0;
   width: 100%;
   transition: background-color 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: 50px;
 }
 
 .navbar-list {
@@ -12,8 +22,13 @@
   margin: 0;
   padding: 0;
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  width: 70%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--link-hover) transparent;
 }
 
 .navbar-item {
@@ -24,10 +39,13 @@
   display: block;
   color: var(--navbar-text);
   text-decoration: none;
-  padding: 15px 20px;
+  padding: 15px 15px;
   font-weight: bold;
   transition: background-color 0.3s ease;
   border-bottom: 3px solid transparent;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 80px;
 }
 
 .navbar-link:hover,
@@ -47,9 +65,17 @@
 }
 
 /* Search bar in navbar */
-.navbar-search {
-  margin-left: auto;
+.navbar-right {
+  display: flex;
+  align-items: center;
+  width: 30%;
+  justify-content: flex-end;
   padding: 0 1rem;
+}
+
+.navbar-search {
+  width: 100%;
+  flex-shrink: 0;
 }
 
 /* Responsive design */
