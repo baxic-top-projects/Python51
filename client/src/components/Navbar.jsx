@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './Navbar.css';
+import SearchBar from './SearchBar';
 
 export default function Navbar() {
   return (
@@ -51,6 +52,7 @@ export default function Navbar() {
           </Link>
         </li>
       </ul>
+      <SearchBar />
     </nav>
   );
 }

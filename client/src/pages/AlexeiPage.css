@@ -37,14 +37,14 @@
 
 .content {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 25px;
-  justify-content: center;
+  align-items: center;
 }
 
 .alexei-page-card {
-  flex: 1 1 300px;
-  min-width: 250px;
+  width: 100%;
+  max-width: 800px;
 }
 
 .alexei-page-card {
