@@ -57,7 +57,9 @@ export default function Navbar() {
           </Link>
         </li>
       </ul>
-      <SearchBar />
+      <div className="navbar-search">
+        <SearchBar />
+      </div>
     </nav>
   );
 }

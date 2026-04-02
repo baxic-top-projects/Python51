@@ -16,6 +16,15 @@ const AuthPage = () => {
             <label htmlFor="password">Пароль</label>
             <input type="password" id="password" name="password" required />
           </div>
+          <div className="auth-options">
+            <label className="remember-me">
+              <input type="checkbox" name="remember" />
+              Запомнить меня
+            </label>
+            <a href="/forgot-password" className="forgot-password">
+              Забыли пароль?
+            </a>
+          </div>
           <button type="submit" className="auth-button">Войти</button>
           <div className="auth-footer">
             <button type="button" className="register-link" onClick={() => window.location.href='/register'}>
