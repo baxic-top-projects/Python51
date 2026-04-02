@@ -28,7 +28,7 @@ const AuthPage = () => {
           <button type="submit" className="auth-button">Войти</button>
           <div className="auth-footer">
             <button type="button" className="register-link" onClick={() => window.location.href='/register'}>
-              Нет аккаунта? Зарегистрир��ваться
+              Нет аккаунта? Зарегистрироваться
             </button>
           </div>
         </form>
