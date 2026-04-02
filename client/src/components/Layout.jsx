@@ -1,12 +1,9 @@
 import { Link, Outlet } from 'react-router-dom';
 import './Layout.css';
 import Navbar from './Navbar';
-import { ChatButton, ChatDialog } from './Chat';
-import { useState } from 'react';
+import ChatWidget from './Chat/ChatWidget';
 
 export default function Layout() {
-  const [isChatOpen, setIsChatOpen] = useState(false);
-
   return (
     <div className="layout">
       <header className="layout-header">
@@ -16,8 +13,7 @@ export default function Layout() {
       <main className="layout-main page">
         <Outlet />
       </main>
-      <ChatButton onClick={() => setIsChatOpen(true)} />
-      <ChatDialog isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
+      <ChatWidget />
     </div>
   );
 }
