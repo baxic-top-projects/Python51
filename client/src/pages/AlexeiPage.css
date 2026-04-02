@@ -36,9 +36,15 @@
 }
 
 .content {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 25px;
+  justify-content: center;
+}
+
+.alexei-page-card {
+  flex: 1 1 300px;
+  min-width: 250px;
 }
 
 .alexei-page-card {
