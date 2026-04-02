@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './Navbar.css';
+import SearchBar from './SearchBar';
 
 export default function Navbar() {
   return (
@@ -46,11 +47,12 @@ export default function Navbar() {
           </Link>
         </li>
         <li className="navbar-item navbar-auth">
-          <Link to="/login" className="navbar-link navbar-link-auth">
+          <Link to="/auth" className="navbar-link navbar-link-auth">
             Авторизация
           </Link>
         </li>
       </ul>
+      <SearchBar />
     </nav>
   );
 }

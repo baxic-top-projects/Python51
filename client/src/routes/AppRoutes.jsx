@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from '../components/Layout';
 import HomePage from '../pages/HomePage';
+import AuthPage from '../pages/AuthPage';
+import RegisterPage from '../pages/RegisterPage';
 import BattleshipPage from '../pages/BattleshipPage';
 import BattleshipMultiplayerPage from '../pages/BattleshipMultiplayerPage';
 import MePage from '../pages/MePage';
@@ -23,6 +25,8 @@ export default function AppRoutes() {
       <Route path="/battleship" element={<BattleshipPage />} />
       <Route path="/battleship-multi" element={<BattleshipMultiplayerPage />} />
       <Route path="/snake" element={<SnakeGamePage />} />
+      <Route path="/auth" element={<AuthPage />} />
+      <Route path="/register" element={<RegisterPage />} />
       </Route>
     </Routes>
   );

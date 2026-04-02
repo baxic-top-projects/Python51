@@ -5,7 +5,7 @@ export default function OlegPage() {
   const profileData = {
     name: 'Олег',
     title: 'Веб-разработчик',
-    avatar: '/images/profile.jpg',
+    avatar: '/images/wolf.jpg',
     skills: ['Веб-разработка', 'JavaScript', 'React', 'Node.js'],
     projects: [
       {

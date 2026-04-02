@@ -8,6 +8,7 @@ export default function HomePage() {
         Клиент разложен по папкам: <code>routes</code>, <code>components</code>, <code>pages</code>,{' '}
         <code>context</code>, плюс <code>api/</code> для запросов к бэкенду.
       </p>
+
     </div>
   );
 }
