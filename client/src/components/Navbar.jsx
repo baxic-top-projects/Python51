@@ -62,8 +62,11 @@ export default function Navbar() {
           </Link>
         </li>
       </ul>
-      <div className="navbar-search">
-        <SearchBar />
+      <div className="navbar-right">
+        <div className="navbar-search">
+          <SearchBar />
+        </div>
+        <button className="logout-button" onClick={() => alert('Выход из аккаунта')}>Выйти</button>
       </div>
     </nav>
   );
