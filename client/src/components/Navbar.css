@@ -3,6 +3,9 @@
   padding: 0;
   margin: 0;
   width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .navbar-list {
@@ -45,9 +48,29 @@
 }
 
 /* Search bar in navbar */
-.navbar-search {
+.navbar-right {
+  display: flex;
+  align-items: center;
   margin-left: auto;
+}
+
+.navbar-search {
   padding: 0 1rem;
+}
+
+.logout-button {
+  background: none;
+  border: 1px solid white;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #004d99;
 }
 
 /* Responsive design */
