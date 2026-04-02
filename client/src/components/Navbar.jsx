@@ -46,7 +46,7 @@ export default function Navbar() {
           </Link>
         </li>
         <li className="navbar-item navbar-auth">
-          <Link to="/login" className="navbar-link navbar-link-auth">
+          <Link to="/auth" className="navbar-link navbar-link-auth">
             Авторизация
           </Link>
         </li>
