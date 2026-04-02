@@ -1,34 +1,36 @@
+// Search Bar Component
 import React, { useState } from 'react';
 import './SearchBar.css';
 
-export default function SearchBar() {
+const SearchBar = ({ onSearch }) => {
   const [query, setQuery] = useState('');
 
-  const handleInputChange = (event) => {
-    setQuery(event.target.value);
-  };
-
-  const handleSearch = (event) => {
-    event.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault();
     if (query.trim()) {
-      alert(`Вы искали: ${query}`); // Заглушка для функционала поиска
-      // Здесь можно добавить логику поиска
+      onSearch?.(query.trim());
     }
   };
 
   return (
-    <form className="search-bar" onSubmit={handleSearch} role="search">
-      <input
-        type="text"
-        placeholder="Поиск..."
-        value={query}
-        onChange={handleInputChange}
-        aria-label="Строка поиска"
-        className="search-input"
-      />
-      <button type="submit" className="search-button" aria-label="Начать поиск">
-        🔍
-      </button>
-    </form>
+    <div className="search-bar">
+      <form onSubmit={handleSubmit} className="search-form">
+        <input
+          type="text"
+          placeholder="Поиск..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="search-input"
+        />
+        <button type="submit" className="search-button">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </form>
+    </div>
   );
-}
+};
+
+export default SearchBar;
