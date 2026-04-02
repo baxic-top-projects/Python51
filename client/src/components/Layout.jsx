@@ -1,5 +1,6 @@
 import { Link, Outlet } from 'react-router-dom';
 import './Layout.css';
+import Navbar from './Navbar';
 
 export default function Layout() {
   return (
@@ -8,7 +9,7 @@ export default function Layout() {
         <Link to="/" className="layout-brand">
           Python51
         </Link>
-        <nav className="layout-nav" aria-label="Основная навигация" />
+        <Navbar />
       </header>
       <main className="layout-main page">
         <Outlet />
