@@ -51,6 +51,11 @@ export default function Navbar() {
             Авторизация
           </Link>
         </li>
+        <li className="navbar-item">
+          <Link to="/profile" className="navbar-link navbar-link-profile">
+            Личный кабинет
+          </Link>
+        </li>
       </ul>
       <SearchBar />
     </nav>
