@@ -19,6 +19,7 @@ export default function AppRoutes() {
         <Route path="/natalia" element={<NataliaPage />} />
       <Route path="/oleg" element={<OlegPage />} />
       <Route path="/sam" element={<SamPage />} />
+
       <Route path="/battleship" element={<BattleshipPage />} />
       <Route path="/battleship-multi" element={<BattleshipMultiplayerPage />} />
       <Route path="/snake" element={<SnakeGamePage />} />
