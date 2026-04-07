@@ -1,28 +1,50 @@
 // Registration Page Component
-import React from 'react';
+import React, { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { apiJson } from '../api';
 import './RegisterPage.css';
 
 const RegisterPage = () => {
+  const { login: authLogin } = useAuth();
+  const [formData, setFormData] = useState({ email: '', password: '', passwordConfirm: '' });
+  const [error, setError] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (formData.password !== formData.passwordConfirm) {
+      setError('Пароли не совпадают');
+      return;
+    }
+    try {
+      const response = await apiJson('/register/', { method: 'POST', body: JSON.stringify(formData) });
+      localStorage.setItem('user', JSON.stringify(response.user));
+      authLogin(response.user);
+      window.location.href = '/';
+    } catch (err) {
+      setError(err.message);
+    }
+  };
   return (
     <div className="register-page">
       <div className="register-container">
         <h1>Регистрация</h1>
-        <form>
-          <div className="form-group">
-            <label htmlFor="username">Имя пользователя</label>
-            <input type="text" id="username" name="username" required />
-          </div>
+        {error && <div className="error">{error}</div>}
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="email">Email</label>
-            <input type="email" id="email" name="email" required />
+            <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required />
           </div>
           <div className="form-group">
             <label htmlFor="password">Пароль</label>
-            <input type="password" id="password" name="password" required />
+            <input type="password" id="password" name="password" value={formData.password} onChange={handleChange} required />
           </div>
           <div className="form-group">
             <label htmlFor="passwordConfirm">Подтверждение пароля</label>
-            <input type="password" id="passwordConfirm" name="passwordConfirm" required />
+            <input type="password" id="passwordConfirm" name="passwordConfirm" value={formData.passwordConfirm} onChange={handleChange} required />
           </div>
           <button type="submit" className="register-button">Зарегистрироваться</button>
         </form>

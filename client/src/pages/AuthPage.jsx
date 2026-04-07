@@ -1,29 +1,43 @@
 // Authentication Page Component
-import React from 'react';
+import React, { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { apiJson } from '../api';
 import './AuthPage.css';
 
 const AuthPage = () => {
+  const { login: authLogin } = useAuth();
+  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [error, setError] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await apiJson('/login/', { method: 'POST', body: JSON.stringify(formData) });
+      localStorage.setItem('user', JSON.stringify(response.user));
+      authLogin(response.user);
+      window.location.href = '/';
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
   return (
     <div className="auth-page">
       <div className="auth-container">
-        <h1>Аутентификация</h1>
-        <form>
+        <h1>Вход</h1>
+        {error && <div className="error">{error}</div>}
+        <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="username">Имя пользователя</label>
-            <input type="text" id="username" name="username" required />
+            <label htmlFor="email">Email</label>
+            <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required />
           </div>
           <div className="form-group">
             <label htmlFor="password">Пароль</label>
-            <input type="password" id="password" name="password" required />
-          </div>
-          <div className="auth-options">
-            <label className="remember-me">
-              <input type="checkbox" name="remember" />
-              Запомнить меня
-            </label>
-            <a href="/forgot-password" className="forgot-password">
-              Забыли пароль?
-            </a>
+            <input type="password" id="password" name="password" value={formData.password} onChange={handleChange} required />
           </div>
           <button type="submit" className="auth-button">Войти</button>
           <div className="auth-footer">
