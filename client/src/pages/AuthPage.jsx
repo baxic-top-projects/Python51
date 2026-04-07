@@ -5,7 +5,7 @@ import { apiJson } from '../api';
 import './AuthPage.css';
 
 const AuthPage = () => {
-  const { login: authLogin } = useAuth();
+  const { setUser } = useAuth();
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
 
@@ -18,7 +18,7 @@ const AuthPage = () => {
     try {
       const response = await apiJson('/api/login/', { method: 'POST', body: JSON.stringify(formData) });
       localStorage.setItem('user', JSON.stringify(response.user));
-      authLogin(response.user);
+      setUser(response.user);
       window.location.href = '/';
     } catch (err) {
       setError(err.message);

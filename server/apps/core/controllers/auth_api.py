@@ -1,5 +1,6 @@
 from django.contrib.auth import authenticate
 from django.contrib.auth import login as django_login
+from django.contrib.auth import logout as django_logout
 from django.views.decorators.csrf import csrf_exempt
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
@@ -20,13 +21,17 @@ def login(request):
         return Response({'error': 'Email и пароль обязательны.'}, status=HTTP_400_BAD_REQUEST)
 
 
-    user = authenticate(request, email=email, password=password)
-    if not user:
+    # Попытка найти пользователя по email
+    try:
+        user = User.objects.get(email=email)
+        # Проверка пароля вручную
+        if user.check_password(password):
+            django_login(request, user)
+            return Response({'success': True, 'user': {'id': user.id, 'email': user.email}})
+        else:
+            return Response({'error': 'Неверные учетные данные.'}, status=HTTP_401_UNAUTHORIZED)
+    except User.DoesNotExist:
         return Response({'error': 'Неверные учетные данные.'}, status=HTTP_401_UNAUTHORIZED)
-
-
-    django_login(request, user)
-    return Response({'success': True, 'user': {'id': user.id, 'email': user.email}})
 
 
 
@@ -51,3 +56,12 @@ def register(request):
     user.save()
     django_login(request, user)
     return Response({'success': True, 'user': {'id': user.id, 'email': user.email}})
+
+
+
+@csrf_exempt
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def logout(request):
+    django_logout(request)
+    return Response({'success': True})

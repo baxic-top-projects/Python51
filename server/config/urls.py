@@ -7,7 +7,7 @@ from drf_spectacular.views import (
 )
 
 from apps.core.controllers.ping_api import PingApiView
-from apps.core.controllers.auth_api import login, register
+from apps.core.controllers.auth_api import login, register, logout
 
 
 def home(request):
@@ -23,6 +23,7 @@ urlpatterns = [
     path('api/ping/', PingApiView.as_view(), name='api_ping'),
     path('api/login/', login, name='api_login'),
     path('api/register/', register, name='api_register'),
+    path('api/logout/', logout, name='api_logout'),
     path('schema/', SpectacularAPIView.as_view(), name='schema'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='schema-swagger-ui'),
     path('swagger-ui/', SpectacularSwaggerView.as_view(url_name='schema'), name='schema-swagger-ui-alt'),

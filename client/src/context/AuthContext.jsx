@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { api } from '../api';
 
 const AuthContext = createContext(null);
 
@@ -18,10 +19,17 @@ export function AuthProvider({ children }) {
     setLoading(false);
   }, []);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    setUser(null);
+  const logout = useCallback(async () => {
+    try {
+      // Выход на сервере для завершения сессии
+      await api('/api/logout/', { method: 'POST' });
+    } catch (error) {
+      console.error('Logout error:', error);
+    } finally {
+      // Очистка состояния на клиенте
+      localStorage.removeItem('user');
+      setUser(null);
+    }
   }, []);
 
   const value = useMemo(
