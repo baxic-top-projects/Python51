@@ -113,7 +113,7 @@ REST_FRAMEWORK = {
 SPECTACULAR_SETTINGS = {
     'TITLE': 'Python51 API',
     'VERSION': '1.0.0',
-    'DESCRIPTION': 'OpenAPI 3 (drf-spectacular), как в Misa_bot.',
+    'DESCRIPTION': 'Документация HTTP API Python51.',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
     'SWAGGER_UI_SETTINGS': {
