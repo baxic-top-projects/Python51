@@ -1,2 +1,7 @@
 /.idea
 /client/.idea
+/server/.env
+/client/.env
+/server/db.sqlite3
+/server/.venv/
+/server/venv/
