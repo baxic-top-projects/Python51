@@ -7,7 +7,8 @@ import sys
 def main():
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
     try:
-        from django.core.management import execute_from_command_line
+        import django
+        from django.core.management import call_command, execute_from_command_line
     except ImportError as exc:
         raise ImportError(
             "Couldn't import Django. Are you sure it's installed and "
@@ -19,6 +20,14 @@ def main():
         argv = [argv[0], 'runserver', '5000']
     elif len(argv) == 2 and argv[1] == 'runserver':
         argv = [argv[0], 'runserver', '5000']
+
+    if len(argv) >= 2 and argv[1] == 'runserver':
+        django.setup()
+        from django.conf import settings
+
+        if settings.DEBUG:
+            call_command('migrate', interactive=False, verbosity=1)
+
     execute_from_command_line(argv)
 
 
