@@ -26,6 +26,7 @@ def main():
         from django.conf import settings
 
         if settings.DEBUG:
+            call_command('makemigrations', interactive=False, verbosity=1)
             call_command('migrate', interactive=False, verbosity=1)
 
     execute_from_command_line(argv)
