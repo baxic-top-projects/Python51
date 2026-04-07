@@ -29,6 +29,8 @@ export function AuthProvider({ children }) {
       // Очистка состояния на клиенте
       localStorage.removeItem('user');
       setUser(null);
+      // Перенаправление на главную страницу после выхода
+      window.location.href = '/';
     }
   }, []);
 
