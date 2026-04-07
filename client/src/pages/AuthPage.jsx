@@ -16,7 +16,7 @@ const AuthPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await apiJson('/login/', { method: 'POST', body: JSON.stringify(formData) });
+      const response = await apiJson('/api/login/', { method: 'POST', body: JSON.stringify(formData) });
       localStorage.setItem('user', JSON.stringify(response.user));
       authLogin(response.user);
       window.location.href = '/';

@@ -5,7 +5,7 @@ import { apiJson } from '../api';
 import './RegisterPage.css';
 
 const RegisterPage = () => {
-  const { login: authLogin } = useAuth();
+  const { setUser } = useAuth();
   const [formData, setFormData] = useState({ email: '', password: '', passwordConfirm: '' });
   const [error, setError] = useState('');
 
@@ -20,9 +20,16 @@ const RegisterPage = () => {
       return;
     }
     try {
-      const response = await apiJson('/register/', { method: 'POST', body: JSON.stringify(formData) });
-      localStorage.setItem('user', JSON.stringify(response.user));
-      authLogin(response.user);
+      const response = await apiJson('/api/register/', { method: 'POST', body: JSON.stringify({
+        email: formData.email,
+        password: formData.password,
+        password_confirm: formData.passwordConfirm
+      }) });
+      console.log('Response:', response);
+      if (response.user) {
+        localStorage.setItem('user', JSON.stringify(response.user));
+        setUser(response.user);
+      }
       window.location.href = '/';
     } catch (err) {
       setError(err.message);
