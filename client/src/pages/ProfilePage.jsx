@@ -1,9 +1,17 @@
 import React from 'react';
 import './ProfilePage.css';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function ProfilePage() {
   const { darkMode, toggleTheme } = useTheme();
+  const { logout } = useAuth();
+
+  const handleLogout = () => {
+    if (window.confirm('Вы уверены, что хотите выйти из аккаунта?')) {
+      logout();
+    }
+  };
 
   const handleThemeChange = (event) => {
     event.preventDefault();
@@ -137,7 +145,7 @@ export default function ProfilePage() {
       </div>
 
       <footer className="profile-footer">
-        <button className="logout-btn">Выйти из аккаунта</button>
+        <button className="logout-btn" onClick={handleLogout}>Выйти из аккаунта</button>
         <p>© 2026 Личный кабинет. Все права защищены.</p>
       </footer>
     </div>

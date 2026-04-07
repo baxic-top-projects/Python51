@@ -13,20 +13,31 @@ import OlegPage from '../pages/OlegPage';
 import SamPage from '../pages/SamPage';
 import JokesPage from '../pages/JokesPage/JokesPage';
 import ProfilePage from '../pages/ProfilePage';
+import { useAuth } from '../context/AuthContext';
+import { Navigate } from 'react-router-dom';
 
 export default function AppRoutes() {
+  const { user } = useAuth();
+
+  const ProtectedRoute = ({ children }) => {
+    if (!user) {
+      return <Navigate to="/auth" replace />;
+    }
+    return children;
+  };
+
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="/alexei" element={<AlexeiPage />} />
-        <Route path="/natalia" element={<NataliaPage />} />
-      <Route path="/oleg" element={<OlegPage />} />
-      <Route path="/sam" element={<SamPage />} />
+        <Route path="/alexei" element={<ProtectedRoute><AlexeiPage /></ProtectedRoute>} />
+        <Route path="/natalia" element={<ProtectedRoute><NataliaPage /></ProtectedRoute>} />
+      <Route path="/oleg" element={<ProtectedRoute><OlegPage /></ProtectedRoute>} />
+      <Route path="/sam" element={<ProtectedRoute><SamPage /></ProtectedRoute>} />
 
-      <Route path="/battleship" element={<BattleshipPage />} />
-      <Route path="/battleship-multi" element={<BattleshipMultiplayerPage />} />
-      <Route path="/snake" element={<SnakeGamePage />} />
+      <Route path="/battleship" element={<ProtectedRoute><BattleshipPage /></ProtectedRoute>} />
+      <Route path="/battleship-multi" element={<ProtectedRoute><BattleshipMultiplayerPage /></ProtectedRoute>} />
+      <Route path="/snake" element={<ProtectedRoute><SnakeGamePage /></ProtectedRoute>} />
       <Route path="/auth" element={<AuthPage />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/jokes" element={<JokesPage />} />

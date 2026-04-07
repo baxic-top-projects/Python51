@@ -3,8 +3,11 @@ import './Navbar.css';
 import SearchBar from './SearchBar';
 import UserDropdown from './UserDropdown';
 import GamesDropdown from './GamesDropdown';
+import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
+  const { user } = useAuth();
+
   return (
     <nav className="navbar" aria-label="Основная навигация">
       <ul className="navbar-list">
@@ -19,19 +22,27 @@ export default function Navbar() {
             Анекдоты
           </Link>
         </li>
-        <li className="navbar-item navbar-auth">
-          <Link to="/auth" className="navbar-link navbar-link-auth">
-            Авторизация
-          </Link>
-        </li>
-        <li className="navbar-item">
-          <Link to="/profile" className="navbar-link navbar-link-profile">
-            Личный кабинет
-          </Link>
-        </li>
+        {!user && (
+          <li className="navbar-item navbar-auth">
+            <Link to="/auth" className="navbar-link navbar-link-auth">
+              Авторизация
+            </Link>
+          </li>
+        )}
+        {user && (
+          <li className="navbar-item">
+            <Link to="/profile" className="navbar-link navbar-link-profile">
+              Личный кабинет
+            </Link>
+          </li>
+        )}
       </ul>
-      <UserDropdown />
-      <GamesDropdown />
+      {user && (
+        <>
+          <UserDropdown />
+          <GamesDropdown />
+        </>
+      )}
       <div className="navbar-right">
         <div className="navbar-search">
           <SearchBar />
