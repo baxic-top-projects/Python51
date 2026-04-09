@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, Navigate } from 'react-router-dom';
 import Layout from '../components/Layout';
 import HomePage from '../pages/HomePage';
 import AuthPage from '../pages/AuthPage';
@@ -13,8 +13,8 @@ import OlegPage from '../pages/OlegPage';
 import SamPage from '../pages/SamPage';
 import JokesPage from '../pages/JokesPage/JokesPage';
 import ProfilePage from '../pages/ProfilePage';
+import NotFoundPage from '../pages/NotFoundPage';
 import { useAuth } from '../context/AuthContext';
-import { Navigate } from 'react-router-dom';
 
 export default function AppRoutes() {
   const { user } = useAuth();
@@ -43,6 +43,8 @@ export default function AppRoutes() {
       <Route path="/jokes" element={<JokesPage />} />
       <Route path="/profile" element={<ProfilePage />} />
       </Route>
+        <Route path="*" element={<NotFoundPage />} />
+      <Route/> 
     </Routes>
   );
 }
