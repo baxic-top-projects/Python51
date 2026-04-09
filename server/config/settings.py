@@ -2,6 +2,9 @@
 import os
 from pathlib import Path
 
+import sentry_sdk
+from sentry_sdk.integrations.django import DjangoIntegration
+
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -123,6 +126,10 @@ REST_FRAMEWORK = {
 
 from datetime import timedelta
 
+# Настройка Sentry
+import sentry_sdk
+from sentry_sdk.integrations.django import DjangoIntegration
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
@@ -162,3 +169,12 @@ SPECTACULAR_SETTINGS = {
         'displayRequestDuration': True,
     },
 }
+
+# Инициализация Sentry
+sentry_sdk.init(
+    dsn=os.environ.get('SENTRY_DSN', ''),
+    integrations=[DjangoIntegration()],
+    traces_sample_rate=1.0,
+    send_default_pii=True,
+    environment=os.environ.get('SENTRY_ENV', 'development')
+)

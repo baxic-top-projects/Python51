@@ -5,3 +5,4 @@ python-dotenv>=1.0,<2
 djangorestframework>=3.15,<4
 drf-spectacular>=0.28,<0.29
 djangorestframework-simplejwt>=5.3,<6
+sentry-sdk[django]>=2.0,<3
