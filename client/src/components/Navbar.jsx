@@ -22,27 +22,21 @@ export default function Navbar() {
             Анекдоты
           </Link>
         </li>
-        {!user && (
-          <li className="navbar-item navbar-auth">
-            <Link to="/auth" className="navbar-link navbar-link-auth">
-              Авторизация
-            </Link>
-          </li>
-        )}
-        {user && (
-          <li className="navbar-item">
-            <Link to="/profile" className="navbar-link navbar-link-profile">
-              Личный кабинет
-            </Link>
-          </li>
-        )}
+        <li className="navbar-item navbar-auth">
+          <Link to="/auth" className="navbar-link navbar-link-auth">
+            Авторизация
+          </Link>
+        </li>
+        <li className="navbar-item">
+          <Link to="/profile" className="navbar-link navbar-link-profile">
+            Личный кабинет
+          </Link>
+        </li>
       </ul>
-      {user && (
-        <>
-          <UserDropdown />
-          <GamesDropdown />
-        </>
-      )}
+      <>
+        <UserDropdown />
+        <GamesDropdown />
+      </>
       <div className="navbar-right">
         <div className="navbar-search">
           <SearchBar />
