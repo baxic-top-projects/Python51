@@ -1,8 +1,7 @@
 {
   "extends": [
     "react-app",
-    "react-app/jest",
-    "plugin:prettier/recommended"
+    "react-app/jest"
   ],
   "rules": {}
 }
