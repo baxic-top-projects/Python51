@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './BattleshipPage.css';
+import Leaderboard from '../components/Leaderboard';
 
 function BattleshipPage() {
   const boardSize = 10;

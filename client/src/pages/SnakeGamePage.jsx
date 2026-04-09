@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './SnakeGamePage.css';
+import Leaderboard from '../components/Leaderboard';
 
 function SnakeGamePage() {
   const canvasRef = useRef(null);
