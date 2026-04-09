@@ -95,6 +95,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+# Единственная модель пользователя — apps.core.models.User (таблица core_user).
+# Без этого Django создаёт лишнюю auth_user рядом с core_user.
+AUTH_USER_MODEL = 'core.User'
+#
+# Таблицы auth_group, auth_group_permissions, auth_permission — не «второй core_user»:
+# это справочники прав/групп из django.contrib.auth. Они нужны фреймворку и могут
+# быть пустыми. Связи user↔group↔permission в core_user больше не создаются (см. миграцию 0005).
+
 CORS_ALLOWED_ORIGINS = [
     o.strip()
     for o in os.environ.get(
