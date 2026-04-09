@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import Loader from './Loader';
 
 function Leaderboard({ game }) {
   const [scores, setScores] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   // Game-specific titles
   const getTitle = () => {
@@ -33,36 +35,46 @@ function Leaderboard({ game }) {
   useEffect(() => {
     // In a real app, we would fetch from an API
     // For now, using mock data
-    setScores(mockScores[game] || []);
+    // Simulate loading delay
+    const timer = setTimeout(() => {
+      setScores(mockScores[game] || []);
+      setLoading(false);
+    }, 800);
+    
+    return () => clearTimeout(timer);
   }, [game]);
 
   return (
     <div className="leaderboard">
       <h2>{getTitle()}</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Место</th>
-            <th>Игрок</th>
-            <th>Очки</th>
-          </tr>
-        </thead>
-        <tbody>
-          {scores.length > 0 ? (
-            scores.map((entry) => (
-              <tr key={entry.position}>
-                <td>{entry.position}</td>
-                <td>{entry.player}</td>
-                <td>{entry.score}</td>
-              </tr>
-            ))
-          ) : (
+      {loading ? (
+        <Loader />
+      ) : (
+        <table>
+          <thead>
             <tr>
-              <td colSpan="3">Нет данных</td>
+              <th>Место</th>
+              <th>Игрок</th>
+              <th>Очки</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {scores.length > 0 ? (
+              scores.map((entry) => (
+                <tr key={entry.position}>
+                  <td>{entry.position}</td>
+                  <td>{entry.player}</td>
+                  <td>{entry.score}</td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colSpan="3">Нет данных</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 }

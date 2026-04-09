@@ -4,6 +4,12 @@
   max-width: 400px;
 }
 
+@media (max-width: 768px) {
+  .search-bar {
+    max-width: 100%;
+  }
+}
+
 .search-form {
   display: flex;
   width: 100%;
@@ -32,6 +38,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .search-button {
+    padding: 0 0.75rem;
+  }
 }
 
 .search-button:hover {
