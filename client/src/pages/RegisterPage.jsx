@@ -1,7 +1,7 @@
 // Registration Page Component
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { apiJson } from '../api';
+import { apiJson, setTokens } from '../api';
 import './RegisterPage.css';
 
 const RegisterPage = () => {
@@ -26,7 +26,9 @@ const RegisterPage = () => {
         password_confirm: formData.passwordConfirm
       }) });
       console.log('Response:', response);
-      if (response.user) {
+      if (response.user && response.tokens) {
+        // Сохраняем токены и пользователя
+        setTokens(response.tokens);
         localStorage.setItem('user', JSON.stringify(response.user));
         setUser(response.user);
       }

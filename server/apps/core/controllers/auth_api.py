@@ -1,14 +1,21 @@
 from django.contrib.auth import authenticate
-from django.contrib.auth import login as django_login
-from django.contrib.auth import logout as django_logout
 from django.views.decorators.csrf import csrf_exempt
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.status import HTTP_400_BAD_REQUEST, HTTP_401_UNAUTHORIZED, HTTP_200_OK
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from apps.core.models import User
 
+
+def get_tokens_for_user(user):
+    refresh = RefreshToken.for_user(user)
+
+    return {
+        'refresh': str(refresh),
+        'access': str(refresh.access_token),
+    }
 
 
 @csrf_exempt
@@ -26,8 +33,8 @@ def login(request):
         user = User.objects.get(email=email)
         # Проверка пароля вручную
         if user.check_password(password):
-            django_login(request, user)
-            return Response({'success': True, 'user': {'id': user.id, 'email': user.email}})
+            tokens = get_tokens_for_user(user)
+            return Response({'success': True, 'tokens': tokens, 'user': {'id': user.id, 'email': user.email}})
         else:
             return Response({'error': 'Неверные учетные данные.'}, status=HTTP_401_UNAUTHORIZED)
     except User.DoesNotExist:
@@ -54,14 +61,5 @@ def register(request):
 
     user = User.objects.create_user(email=email, password=password)
     user.save()
-    django_login(request, user)
-    return Response({'success': True, 'user': {'id': user.id, 'email': user.email}})
-
-
-
-@csrf_exempt
-@api_view(['POST'])
-@permission_classes([AllowAny])
-def logout(request):
-    django_logout(request)
-    return Response({'success': True})
+    tokens = get_tokens_for_user(user)
+    return Response({'success': True, 'tokens': tokens, 'user': {'id': user.id, 'email': user.email}})

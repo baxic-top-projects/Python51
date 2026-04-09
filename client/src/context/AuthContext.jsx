@@ -9,11 +9,13 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const raw = localStorage.getItem('user');
-    if (raw) {
+    const tokens = localStorage.getItem('tokens');
+    if (raw && tokens) {
       try {
         setUser(JSON.parse(raw));
       } catch {
         localStorage.removeItem('user');
+        localStorage.removeItem('tokens');
       }
     }
     setLoading(false);
@@ -21,16 +23,15 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     try {
-      // Выход на сервере для завершения сессии
-      await api('/api/logout/', { method: 'POST' });
-    } catch (error) {
-      console.error('Logout error:', error);
-    } finally {
-      // Очистка состояния на клиенте
+      // В случае JWT, выход на сервере не требуется.
+      // Просто очищаем токены и данные пользователя на клиенте.
       localStorage.removeItem('user');
+      localStorage.removeItem('tokens');
       setUser(null);
       // Перенаправление на главную страницу после выхода
       window.location.href = '/';
+    } catch (error) {
+      console.error('Logout error:', error);
     }
   }, []);
 

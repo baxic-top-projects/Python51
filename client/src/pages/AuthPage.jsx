@@ -1,7 +1,7 @@
 // Authentication Page Component
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { apiJson } from '../api';
+import { apiJson, setTokens } from '../api';
 import './AuthPage.css';
 
 const AuthPage = () => {
@@ -17,6 +17,8 @@ const AuthPage = () => {
     e.preventDefault();
     try {
       const response = await apiJson('/api/login/', { method: 'POST', body: JSON.stringify(formData) });
+      // Сохраняем токены и пользователя
+      setTokens(response.tokens);
       localStorage.setItem('user', JSON.stringify(response.user));
       setUser(response.user);
       window.location.href = '/';
